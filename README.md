@@ -1,4 +1,4 @@
-# Toxic Comment Classification: Baseline Reproduction (Assignment 02)
+# Toxic Comment Classification: Baseline Reproduction
 
 Reproduction of the **GloVe + LSTM / BiLSTM baseline** from:
 
