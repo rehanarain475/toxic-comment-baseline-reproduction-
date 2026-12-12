@@ -1,0 +1,29 @@
+{
+  "n_comments": 159571,
+  "label_counts": {
+    "toxic": 15294,
+    "severe_toxic": 1595,
+    "obscene": 8449,
+    "threat": 478,
+    "insult": 7877,
+    "identity_hate": 1405
+  },
+  "binary_counts": {
+    "non_toxic": 143346,
+    "toxic": 16225
+  },
+  "raw_tokens_median": 36.0,
+  "clean_tokens_median": 17.0,
+  "clean_tokens_p90": 71.0,
+  "pct_longer_than_80_clean": 8.27092642146756,
+  "examples": [
+    {
+      "raw": "Explanation\nWhy the edits made under my username Hardcore Metallica Fan were reverted? They weren't vandalisms, just closure on some GAs after I voted at New Yo",
+      "clean": "explanation edits username hardcore metallica fan reverted weren t vandalisms just closure gas voted new york dolls fac don t remove template talk page m retire"
+    },
+    {
+      "raw": "COCKSUCKER BEFORE YOU PISS AROUND ON MY WORK",
+      "clean": "cocksucker piss work"
+    }
+  ]
+}

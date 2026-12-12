@@ -1,0 +1,8 @@
+Evaluation metric,Original paper,Reproduced model,Difference
+"Training accuracy (LSTM / BiLSTM, sampled)",~100% (Table I),100.00% / 100.00%,~0 (matches)
+Validation accuracy with sampling (LSTM / BiLSTM),mid-70% range (paper text),83.57% / 82.86%,~+8.6 / +7.9 pts vs 75%
+Train-validation gap with sampling,~25 pts,16.4 / 17.1 pts,~-8.6 / -7.9 pts
+Overfitting present,Yes,Yes,Same conclusion
+"Precision / Recall / F1 / ROC-AUC (LSTM, sampled)",Not available to us,85.10% / 85.67% / 85.38% / 92.34%,Cannot be computed
+Reference: BERT-base sampled accuracy (not reproduced),91.97%,LSTM 85.33%,-6.64 pts
+Reference: BERT-base no-sampling val accuracy (not reproduced),95.43%,LSTM-full 95.23%,-0.20 pts
