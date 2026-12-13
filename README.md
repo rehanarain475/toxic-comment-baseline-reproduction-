@@ -1,4 +1,4 @@
-# Toxic Comment Classification: Baseline Reproduction (A2) and Improvement (A3)
+# Regularising a GloVe-LSTM Baseline for Toxic Comment Classification (A2 to A4)
 
 Reproduction of the **GloVe + LSTM / BiLSTM baseline** from:
 
@@ -238,3 +238,30 @@ All per-run results: `results_a3/all_runs.csv`, `results_a3/*_results.json`. Rep
 * N. Srivastava et al., "Dropout: A Simple Way to Prevent Neural Networks from Overfitting," JMLR 15, 2014
 * L. Prechelt, "Early Stopping — But When?," Neural Networks: Tricks of the Trade, 1998
 * A. Krogh and J. Hertz, "A Simple Weight Decay Can Improve Generalization," NeurIPS 1992
+
+
+---
+
+# Assignment 04: Final Research Paper and Presentation
+
+| File | What it is |
+|---|---|
+| `report/DL_Assignment_4_Research_Paper.pdf` | Final research paper (IEEE two-column) |
+| `report/DL_Assignment_4_Research_Paper.docx` | Editable version of the paper |
+| `report/DL_Assignment_4_Presentation.pptx` | Presentation slides (14 slides, speaker notes included) |
+| `figures_a4/` | Paper figures |
+| `results_a4/error_analysis.json` | Error analysis: confusion matrices, threshold chosen on validation, recall on short vs long comments |
+
+Reproduce the Assignment 04 analysis and figures (needs the A2 and A3 saved models):
+
+```bash
+python src/error_analysis_a4.py data/train.csv data/glove.6B.300d.txt results_a4
+python src/figures_a4.py
+```
+
+**Main extra finding (A4 error analysis):** the improved models rank comments better but are less confident, so the default 0.5 threshold lowers recall. With the threshold chosen on the validation set, the improved LSTM reaches test F1 78.5% (baseline 77.0%) and the improved BiLSTM 78.7% (baseline 76.1%). All models miss more toxic comments that are longer than the 80-token limit.
+
+## Dataset and software attribution
+* Jigsaw/Conversation AI, *Toxic Comment Classification Challenge*, Kaggle 2018 (CC0; comment text under Wikipedia CC-SA 3.0)
+* GloVe 6B 300d, Pennington et al., EMNLP 2014 (Stanford NLP, PDDL)
+* TensorFlow / Keras, scikit-learn, pandas, NumPy, Matplotlib
