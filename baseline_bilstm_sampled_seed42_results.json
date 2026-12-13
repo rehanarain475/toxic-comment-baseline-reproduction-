@@ -1,0 +1,97 @@
+{
+  "tag": "baseline_bilstm_sampled_seed42",
+  "experiment": "bilstm_sampled",
+  "variant": "baseline",
+  "seed": 42,
+  "model": "bilstm",
+  "sampled": true,
+  "batch_size": 32,
+  "max_epochs": 200,
+  "epochs_run": 200,
+  "epoch_used": 200,
+  "train_time_sec": 471.5019690990448,
+  "sec_per_epoch": 2.357509845495224,
+  "n_train": 1260,
+  "n_val": 140,
+  "n_test": 600,
+  "vocab_size": 8642,
+  "glove_coverage": 0.8884388380974424,
+  "params_total": 3032153,
+  "params_trainable": 439553,
+  "train_acc_at_used": 1.0,
+  "val_acc_at_used": 0.8285714387893677,
+  "train_loss_at_used": 5.63969570066547e-06,
+  "val_loss_at_used": 1.5983816385269165,
+  "min_val_loss": 0.4244886934757232,
+  "train": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        630,
+        0
+      ],
+      [
+        0,
+        630
+      ]
+    ]
+  },
+  "val": {
+    "accuracy": 0.8285714285714286,
+    "precision": 0.8484848484848485,
+    "recall": 0.8,
+    "f1": 0.8235294117647058,
+    "roc_auc": 0.9044897959183673,
+    "confusion_matrix": [
+      [
+        60,
+        10
+      ],
+      [
+        14,
+        56
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.8483333333333334,
+    "precision": 0.8542372881355932,
+    "recall": 0.84,
+    "f1": 0.8470588235294118,
+    "roc_auc": 0.9177777777777778,
+    "confusion_matrix": [
+      [
+        257,
+        43
+      ],
+      [
+        48,
+        252
+      ]
+    ]
+  },
+  "config": {
+    "seed": 42,
+    "max_len": 80,
+    "embedding_dim": 300,
+    "max_words": 50000,
+    "test_size": 0.3,
+    "val_size_of_train": 0.1,
+    "lstm_units": 128,
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "loss": "binary_crossentropy",
+    "batch_size_full": 256,
+    "batch_size_sampled": 32,
+    "epochs": 200,
+    "sample_size": 2000,
+    "trainable_embedding": false,
+    "dropout": 0.0
+  },
+  "improvement": null,
+  "source": "Assignment 02 run"
+}

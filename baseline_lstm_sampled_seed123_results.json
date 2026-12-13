@@ -1,0 +1,96 @@
+{
+  "tag": "baseline_lstm_sampled_seed123",
+  "experiment": "lstm_sampled",
+  "variant": "baseline",
+  "seed": 123,
+  "model": "lstm",
+  "sampled": true,
+  "batch_size": 32,
+  "max_epochs": 200,
+  "epochs_run": 200,
+  "epoch_used": 200,
+  "train_time_sec": 337.4933867454529,
+  "sec_per_epoch": 1.6874669337272643,
+  "n_train": 1260,
+  "n_val": 140,
+  "n_test": 600,
+  "vocab_size": 8642,
+  "glove_coverage": 0.8884388380974424,
+  "params_total": 2812377,
+  "params_trainable": 219777,
+  "train_acc_at_used": 1.0,
+  "val_acc_at_used": 0.8428571224212646,
+  "train_loss_at_used": 2.251647174489335e-06,
+  "val_loss_at_used": 2.132983922958374,
+  "min_val_loss": 0.3297096490859985,
+  "train": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        630,
+        0
+      ],
+      [
+        0,
+        630
+      ]
+    ]
+  },
+  "val": {
+    "accuracy": 0.8428571428571429,
+    "precision": 0.9137931034482759,
+    "recall": 0.7571428571428571,
+    "f1": 0.828125,
+    "roc_auc": 0.8871428571428571,
+    "confusion_matrix": [
+      [
+        65,
+        5
+      ],
+      [
+        17,
+        53
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.8433333333333334,
+    "precision": 0.8759124087591241,
+    "recall": 0.8,
+    "f1": 0.8362369337979094,
+    "roc_auc": 0.9087277777777778,
+    "confusion_matrix": [
+      [
+        266,
+        34
+      ],
+      [
+        60,
+        240
+      ]
+    ]
+  },
+  "config": {
+    "seed": 42,
+    "max_len": 80,
+    "embedding_dim": 300,
+    "max_words": 50000,
+    "test_size": 0.3,
+    "val_size_of_train": 0.1,
+    "lstm_units": 128,
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "loss": "binary_crossentropy",
+    "batch_size_full": 256,
+    "batch_size_sampled": 32,
+    "epochs": 200,
+    "sample_size": 2000,
+    "trainable_embedding": false,
+    "dropout": 0.0
+  },
+  "improvement": null
+}

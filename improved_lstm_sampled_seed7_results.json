@@ -1,0 +1,104 @@
+{
+  "tag": "improved_lstm_sampled_seed7",
+  "experiment": "lstm_sampled",
+  "variant": "improved",
+  "seed": 7,
+  "model": "lstm",
+  "sampled": true,
+  "batch_size": 32,
+  "max_epochs": 200,
+  "epochs_run": 12,
+  "epoch_used": 7,
+  "train_time_sec": 19.308311700820923,
+  "sec_per_epoch": 1.6090259750684102,
+  "n_train": 1260,
+  "n_val": 140,
+  "n_test": 600,
+  "vocab_size": 8642,
+  "glove_coverage": 0.8884388380974424,
+  "params_total": 2812377,
+  "params_trainable": 219777,
+  "train_acc_at_used": 0.9253968000411988,
+  "val_acc_at_used": 0.8500000238418579,
+  "train_loss_at_used": 0.2318655103445053,
+  "val_loss_at_used": 0.3998288512229919,
+  "min_val_loss": 0.3998288512229919,
+  "train": {
+    "accuracy": 0.946031746031746,
+    "precision": 0.934984520123839,
+    "recall": 0.9587301587301588,
+    "f1": 0.9467084639498433,
+    "roc_auc": 0.9914285714285715,
+    "confusion_matrix": [
+      [
+        588,
+        42
+      ],
+      [
+        26,
+        604
+      ]
+    ]
+  },
+  "val": {
+    "accuracy": 0.85,
+    "precision": 0.8888888888888888,
+    "recall": 0.8,
+    "f1": 0.8421052631578947,
+    "roc_auc": 0.9244897959183674,
+    "confusion_matrix": [
+      [
+        63,
+        7
+      ],
+      [
+        14,
+        56
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.8383333333333334,
+    "precision": 0.8181818181818182,
+    "recall": 0.87,
+    "f1": 0.8432956381260097,
+    "roc_auc": 0.9291555555555555,
+    "confusion_matrix": [
+      [
+        242,
+        58
+      ],
+      [
+        39,
+        261
+      ]
+    ]
+  },
+  "config": {
+    "seed": 42,
+    "max_len": 80,
+    "embedding_dim": 300,
+    "max_words": 50000,
+    "test_size": 0.3,
+    "val_size_of_train": 0.1,
+    "lstm_units": 128,
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "loss": "binary_crossentropy",
+    "batch_size_full": 256,
+    "batch_size_sampled": 32,
+    "epochs": 200,
+    "sample_size": 2000,
+    "trainable_embedding": false,
+    "dropout": 0.0
+  },
+  "improvement": {
+    "lstm_input_dropout": 0.2,
+    "dense_dropout": 0.5,
+    "l2": 0.0001,
+    "early_stopping_monitor": "val_loss",
+    "patience_sampled": 5,
+    "patience_full": 3,
+    "restore_best_weights": true
+  }
+}

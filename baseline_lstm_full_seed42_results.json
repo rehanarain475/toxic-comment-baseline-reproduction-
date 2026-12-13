@@ -1,0 +1,97 @@
+{
+  "tag": "baseline_lstm_full_seed42",
+  "experiment": "lstm_full",
+  "variant": "baseline",
+  "seed": 42,
+  "model": "lstm",
+  "sampled": false,
+  "batch_size": 256,
+  "max_epochs": 15,
+  "epochs_run": 15,
+  "epoch_used": 15,
+  "train_time_sec": 988.7131848335266,
+  "sec_per_epoch": 65.9142123222351,
+  "n_train": 100529,
+  "n_val": 11170,
+  "n_test": 47872,
+  "vocab_size": 50000,
+  "glove_coverage": 0.8519570391407828,
+  "params_total": 15219777,
+  "params_trainable": 219777,
+  "train_acc_at_used": 0.9969063401222228,
+  "val_acc_at_used": 0.9522829055786132,
+  "train_loss_at_used": 0.011701819486916,
+  "val_loss_at_used": 0.2355182021856308,
+  "min_val_loss": 0.1132529452443122,
+  "train": {
+    "accuracy": 0.9975529449213659,
+    "precision": 0.9883481836874571,
+    "recall": 0.9875746013110264,
+    "f1": 0.9879612410688069,
+    "roc_auc": 0.9998392200656236,
+    "confusion_matrix": [
+      [
+        90189,
+        119
+      ],
+      [
+        127,
+        10094
+      ]
+    ]
+  },
+  "val": {
+    "accuracy": 0.9522829006266786,
+    "precision": 0.7830985915492957,
+    "recall": 0.7341549295774648,
+    "f1": 0.7578373466606089,
+    "roc_auc": 0.9583830030712479,
+    "confusion_matrix": [
+      [
+        9803,
+        231
+      ],
+      [
+        302,
+        834
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.9537934491978609,
+    "precision": 0.7849785407725322,
+    "recall": 0.7514379622021364,
+    "f1": 0.7678421494542401,
+    "roc_auc": 0.9590306403249107,
+    "confusion_matrix": [
+      [
+        42002,
+        1002
+      ],
+      [
+        1210,
+        3658
+      ]
+    ]
+  },
+  "config": {
+    "seed": 42,
+    "max_len": 80,
+    "embedding_dim": 300,
+    "max_words": 50000,
+    "test_size": 0.3,
+    "val_size_of_train": 0.1,
+    "lstm_units": 128,
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "loss": "binary_crossentropy",
+    "batch_size_full": 256,
+    "batch_size_sampled": 32,
+    "epochs": 15,
+    "sample_size": 2000,
+    "trainable_embedding": false,
+    "dropout": 0.0
+  },
+  "improvement": null,
+  "source": "Assignment 02 run"
+}

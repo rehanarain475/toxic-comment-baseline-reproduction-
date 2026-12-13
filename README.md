@@ -1,4 +1,4 @@
-# Toxic Comment Classification: Baseline Reproduction
+# Toxic Comment Classification: Baseline Reproduction (A2) and Improvement (A3)
 
 Reproduction of the **GloVe + LSTM / BiLSTM baseline** from:
 
@@ -137,3 +137,104 @@ Paper values are from our Assignment 01 summary of the paper. Exact LSTM/BiLSTM 
 * Dataset: Jigsaw / Conversation AI, Toxic Comment Classification Challenge, Kaggle (2018)
 * Embeddings: J. Pennington, R. Socher, C. Manning, "GloVe: Global Vectors for Word Representation," EMNLP 2014
 * Frameworks: TensorFlow / Keras, scikit-learn
+
+
+---
+
+# Assignment 03: Proposed Improvement and Experimental Comparison
+
+**Improvement:** Dropout + L2 regularisation + Early stopping, added to the Assignment 02 baseline to reduce overfitting.
+Everything else is unchanged: data, splits (seed 42), preprocessing, GloVe, LSTM size, optimizer, batch size and max epochs.
+
+| Part | Baseline (A2) | Improved (A3) |
+|---|---|---|
+| Dropout | none | 0.2 on LSTM inputs + Dropout(0.5) before the output layer |
+| L2 regularisation | none | 1e-4 on LSTM kernel and output layer |
+| Early stopping | none (200 / 15 epochs) | monitor val_loss, patience 5 (sample) / 3 (full), restore best weights |
+
+Code: `src/toxic_improved.py` (imports the unchanged `src/toxic_baseline.py`).
+
+## Run the Assignment 03 experiments
+
+```bash
+bash run_a3.sh                     # improved runs (3 seeds on the sample, seed 42 on full data) + baseline seeds 7 and 123
+python src/import_a2_baseline.py data/train.csv data/glove.6B.300d.txt results results_a3   # A2 baseline (seed 42) in A3 format
+python src/analyze_a3.py results_a3 figures_a3   # tables + figures
+```
+
+Single run example:
+
+```bash
+python src/toxic_improved.py --exp lstm_sampled --variant improved --seed 42 --data data/train.csv --glove data/glove.6B.300d.txt
+```
+
+## Live demo (about 2 minutes on a laptop CPU)
+
+Open **`Live_Demo_Baseline_vs_Improved.ipynb`** and choose *Run All*. It trains the baseline and the improved LSTM on the 2,000-comment sample, plots both training curves, prints the test comparison and lets you type your own comments.
+It is self-contained: the 2,000-comment sample (`live_demo/jigsaw_sample_2000.csv`, from the CC0 Jigsaw dataset) and the matching GloVe vectors (`live_demo/glove_300d_subset.txt.gz`, 10k words from GloVe 6B 300d, PDDL licence) are included, so the full dataset and GloVe are not needed.
+On Colab, uncomment the `git clone` lines in the first cell.
+
+## Results
+
+**LSTM, 2,000 sample (3 seeds)** (test set, %)
+
+| Metric | Baseline | Improved | Change |
+|---|---|---|---|
+| Test accuracy | 84.78 ± 0.5 | 85.22 ± 1.3 | +0.44 |
+| Precision | 85.41 ± 2.0 | 83.69 ± 2.9 | -1.72 |
+| Recall | 84.00 ± 3.5 | 87.67 ± 2.7 | +3.67 |
+| F1-score | 84.64 ± 0.9 | 85.58 ± 1.1 | +0.94 |
+| ROC-AUC | 91.91 ± 0.9 | 93.30 ± 0.3 | +1.40 |
+| Train accuracy | 99.95 ± 0.1 | 94.39 ± 2.0 | -5.56 |
+| Train-test accuracy gap | 15.17 ± 0.5 | 9.17 ± 2.1 | -6.00 |
+| Epochs trained | 200.0 | 11.3 | -188.7 |
+**BiLSTM, 2,000 sample (3 seeds)** (test set, %)
+
+| Metric | Baseline | Improved | Change |
+|---|---|---|---|
+| Test accuracy | 84.11 ± 0.8 | 84.89 ± 0.9 | +0.78 |
+| Precision | 84.66 ± 1.2 | 85.63 ± 4.6 | +0.97 |
+| Recall | 83.33 ± 0.7 | 84.33 ± 5.0 | +1.00 |
+| F1-score | 83.99 ± 0.7 | 84.80 ± 0.6 | +0.81 |
+| ROC-AUC | 91.47 ± 0.3 | 92.55 ± 0.4 | +1.08 |
+| Train accuracy | 100.00 ± 0.0 | 95.82 ± 1.3 | -4.18 |
+| Train-test accuracy gap | 15.89 ± 0.8 | 10.93 ± 2.2 | -4.96 |
+| Epochs trained | 200.0 | 11.7 | -188.3 |
+**LSTM, full data (seed 42)** (test set, %)
+
+| Metric | Baseline | Improved | Change |
+|---|---|---|---|
+| Test accuracy | 95.38 | 95.80 | +0.42 |
+| Precision | 78.50 | 90.46 | +11.96 |
+| Recall | 75.14 | 65.63 | -9.51 |
+| F1-score | 76.78 | 76.07 | -0.71 |
+| ROC-AUC | 95.90 | 96.76 | +0.85 |
+| Train accuracy | 99.76 | 96.11 | -3.64 |
+| Train-test accuracy gap | 4.38 | 0.31 | -4.06 |
+| Epochs trained | 15.0 | 8.0 | -7.0 |
+**BiLSTM, full data (seed 42)** (test set, %)
+
+| Metric | Baseline | Improved | Change |
+|---|---|---|---|
+| Test accuracy | 95.17 | 95.92 | +0.75 |
+| Precision | 76.63 | 88.61 | +11.98 |
+| Recall | 75.60 | 68.73 | -6.86 |
+| F1-score | 76.11 | 77.42 | +1.31 |
+| ROC-AUC | 95.98 | 96.79 | +0.81 |
+| Train accuracy | 99.67 | 96.41 | -3.27 |
+| Train-test accuracy gap | 4.50 | 0.48 | -4.02 |
+| Epochs trained | 15.0 | 10.0 | -5.0 |
+
+![Sample curves](figures_a3/curves_sampled_baseline_vs_improved.png)
+![Full curves](figures_a3/curves_full_baseline_vs_improved.png)
+![Test metrics](figures_a3/test_metrics_bars.png)
+![Gap and time](figures_a3/gap_and_time.png)
+
+**Summary:** the improvement reduced overfitting in every setting (smaller train-test gap, flat validation loss), raised ROC-AUC everywhere and cut training from 200 epochs to about 10. On the small sample, accuracy and F1 changed by less than the seed-to-seed spread. On the full data, precision rose a lot but recall fell, because the regularised model is more careful at the 0.5 threshold.
+
+All per-run results: `results_a3/all_runs.csv`, `results_a3/*_results.json`. Report: `report/DL_Assignment_3_Report.pdf`.
+
+## References (Assignment 03)
+* N. Srivastava et al., "Dropout: A Simple Way to Prevent Neural Networks from Overfitting," JMLR 15, 2014
+* L. Prechelt, "Early Stopping — But When?," Neural Networks: Tricks of the Trade, 1998
+* A. Krogh and J. Hertz, "A Simple Weight Decay Can Improve Generalization," NeurIPS 1992

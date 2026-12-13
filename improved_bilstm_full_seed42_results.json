@@ -1,0 +1,104 @@
+{
+  "tag": "improved_bilstm_full_seed42",
+  "experiment": "bilstm_full",
+  "variant": "improved",
+  "seed": 42,
+  "model": "bilstm",
+  "sampled": false,
+  "batch_size": 256,
+  "max_epochs": 15,
+  "epochs_run": 10,
+  "epoch_used": 7,
+  "train_time_sec": 1482.1435606479645,
+  "sec_per_epoch": 148.21435606479645,
+  "n_train": 100529,
+  "n_val": 11170,
+  "n_test": 47872,
+  "vocab_size": 50000,
+  "glove_coverage": 0.8519570391407828,
+  "params_total": 15439553,
+  "params_trainable": 439553,
+  "train_acc_at_used": 0.9591958522796632,
+  "val_acc_at_used": 0.9573858380317688,
+  "train_loss_at_used": 0.126516968011856,
+  "val_loss_at_used": 0.1306985318660736,
+  "min_val_loss": 0.1306985318660736,
+  "train": {
+    "accuracy": 0.9640501745764903,
+    "precision": 0.9192790963320219,
+    "recall": 0.7086390764113101,
+    "f1": 0.8003314917127072,
+    "roc_auc": 0.9793629226568368,
+    "confusion_matrix": [
+      [
+        89672,
+        636
+      ],
+      [
+        2978,
+        7243
+      ]
+    ]
+  },
+  "val": {
+    "accuracy": 0.957385854968666,
+    "precision": 0.882830626450116,
+    "recall": 0.6698943661971831,
+    "f1": 0.7617617617617618,
+    "roc_auc": 0.9699017618266906,
+    "confusion_matrix": [
+      [
+        9933,
+        101
+      ],
+      [
+        375,
+        761
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.9592245989304813,
+    "precision": 0.8861228813559322,
+    "recall": 0.6873459326211997,
+    "f1": 0.7741786210087922,
+    "roc_auc": 0.9679495355842767,
+    "confusion_matrix": [
+      [
+        42574,
+        430
+      ],
+      [
+        1522,
+        3346
+      ]
+    ]
+  },
+  "config": {
+    "seed": 42,
+    "max_len": 80,
+    "embedding_dim": 300,
+    "max_words": 50000,
+    "test_size": 0.3,
+    "val_size_of_train": 0.1,
+    "lstm_units": 128,
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "loss": "binary_crossentropy",
+    "batch_size_full": 256,
+    "batch_size_sampled": 32,
+    "epochs": 15,
+    "sample_size": 2000,
+    "trainable_embedding": false,
+    "dropout": 0.0
+  },
+  "improvement": {
+    "lstm_input_dropout": 0.2,
+    "dense_dropout": 0.5,
+    "l2": 0.0001,
+    "early_stopping_monitor": "val_loss",
+    "patience_sampled": 5,
+    "patience_full": 3,
+    "restore_best_weights": true
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "tag": "improved_lstm_sampled_seed123",
+  "experiment": "lstm_sampled",
+  "variant": "improved",
+  "seed": 123,
+  "model": "lstm",
+  "sampled": true,
+  "batch_size": 32,
+  "max_epochs": 200,
+  "epochs_run": 10,
+  "epoch_used": 5,
+  "train_time_sec": 17.03878927230835,
+  "sec_per_epoch": 1.703878927230835,
+  "n_train": 1260,
+  "n_val": 140,
+  "n_test": 600,
+  "vocab_size": 8642,
+  "glove_coverage": 0.8884388380974424,
+  "params_total": 2812377,
+  "params_trainable": 219777,
+  "train_acc_at_used": 0.891269862651825,
+  "val_acc_at_used": 0.8714285492897034,
+  "train_loss_at_used": 0.3010267615318298,
+  "val_loss_at_used": 0.364744633436203,
+  "min_val_loss": 0.364744633436203,
+  "train": {
+    "accuracy": 0.9230158730158731,
+    "precision": 0.8959881129271917,
+    "recall": 0.9571428571428572,
+    "f1": 0.9255564082885649,
+    "roc_auc": 0.9812975560594609,
+    "confusion_matrix": [
+      [
+        560,
+        70
+      ],
+      [
+        27,
+        603
+      ]
+    ]
+  },
+  "val": {
+    "accuracy": 0.8714285714285714,
+    "precision": 0.8714285714285714,
+    "recall": 0.8714285714285714,
+    "f1": 0.8714285714285714,
+    "roc_auc": 0.9367346938775509,
+    "confusion_matrix": [
+      [
+        61,
+        9
+      ],
+      [
+        9,
+        61
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.855,
+    "precision": 0.8217522658610272,
+    "recall": 0.9066666666666666,
+    "f1": 0.8621236133122029,
+    "roc_auc": 0.9353888888888888,
+    "confusion_matrix": [
+      [
+        241,
+        59
+      ],
+      [
+        28,
+        272
+      ]
+    ]
+  },
+  "config": {
+    "seed": 42,
+    "max_len": 80,
+    "embedding_dim": 300,
+    "max_words": 50000,
+    "test_size": 0.3,
+    "val_size_of_train": 0.1,
+    "lstm_units": 128,
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "loss": "binary_crossentropy",
+    "batch_size_full": 256,
+    "batch_size_sampled": 32,
+    "epochs": 200,
+    "sample_size": 2000,
+    "trainable_embedding": false,
+    "dropout": 0.0
+  },
+  "improvement": {
+    "lstm_input_dropout": 0.2,
+    "dense_dropout": 0.5,
+    "l2": 0.0001,
+    "early_stopping_monitor": "val_loss",
+    "patience_sampled": 5,
+    "patience_full": 3,
+    "restore_best_weights": true
+  }
+}
