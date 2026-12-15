@@ -1,4 +1,4 @@
-"""Assignment 04: error analysis on the full-data test set (seed 42 models).
+"""Error analysis on the full-data test set (seed 42 models).
 1) confusion matrices, 2) recall for short vs long comments (80-token cut-off),
 3) decision threshold chosen on the VALIDATION set (max F1), applied once to the test set."""
 import json, os, sys
@@ -18,7 +18,7 @@ for exp in ["lstm_full", "bilstm_full"]:
     Xva = tb.pad(tok.texts_to_sequences(va.clean), 80); Xte = tb.pad(tok.texts_to_sequences(te.clean), 80)
     yva, yte = va.label.values, te.label.values
     length = te.clean.str.split().str.len().values
-    models = {"baseline": f"results/{exp}.keras", "improved": f"results_a3/improved_{exp}_seed42.keras"}
+    models = {"baseline": f"results/baseline/{exp}.keras", "improved": f"results/comparison/improved_{exp}_seed42.keras"}
     res[exp] = {}
     for v, p in models.items():
         m = tf.keras.models.load_model(p, compile=False)

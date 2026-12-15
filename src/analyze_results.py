@@ -1,4 +1,4 @@
-"""Assignment 03: aggregate results, comparison tables and figures."""
+"""Aggregate baseline vs improved results, comparison tables and figures."""
 import glob
 import json
 import os
@@ -10,8 +10,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-RES = sys.argv[1] if len(sys.argv) > 1 else "results_a3"
-FIG = sys.argv[2] if len(sys.argv) > 2 else "figures_a3"
+RES = sys.argv[1] if len(sys.argv) > 1 else "results/comparison"
+FIG = sys.argv[2] if len(sys.argv) > 2 else "figures/comparison"
 os.makedirs(FIG, exist_ok=True)
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 150})
 BASE, IMP, GREY = "#e07b28", "#2f6db5", "#8a8a8a"
@@ -124,8 +124,8 @@ fig.tight_layout(); fig.savefig(os.path.join(FIG, "gap_and_time.png")); plt.clos
 # improved architecture diagram
 from matplotlib.patches import FancyBboxPatch
 fig, ax = plt.subplots(figsize=(10, 2.6)); ax.set_xlim(0, 10); ax.set_ylim(0, 2.6); ax.axis("off")
-boxes = [("Raw comment", "text", False), ("Cleaning +\ntokenizer", "same as A2\n80 tokens", False),
-         ("GloVe 300-d", "frozen\n(same as A2)", False), ("LSTM / BiLSTM\n128 units", "NEW: input dropout 0.2\nNEW: L2 1e-4", True),
+boxes = [("Raw comment", "text", False), ("Cleaning +\ntokenizer", "same as baseline\n80 tokens", False),
+         ("GloVe 300-d", "frozen\n(same as baseline)", False), ("LSTM / BiLSTM\n128 units", "NEW: input dropout 0.2\nNEW: L2 1e-4", True),
          ("Dropout 0.5", "NEW layer", True), ("Dense(1)\nsigmoid", "NEW: L2 1e-4", True)]
 w_, gap_ = 1.45, 0.2
 for k, (t, s, new) in enumerate(boxes):

@@ -1,11 +1,11 @@
-"""Assignment 04 paper figures: plain black/grey style, IEEE column width (3.45 in)."""
+"""Research paper figures: plain black/grey style, IEEE column width (3.45 in)."""
 import json, os, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 import numpy as np, pandas as pd
 
-OUT = "figures_a4"; os.makedirs(OUT, exist_ok=True)
+OUT = "figures/paper"; os.makedirs(OUT, exist_ok=True)
 plt.rcParams.update({"font.family": "Carlito", "font.size": 8, "axes.linewidth": 0.6, "lines.linewidth": 1.0,
                      "xtick.major.width": 0.5, "ytick.major.width": 0.5, "legend.frameon": False,
                      "axes.spines.top": False, "axes.spines.right": False, "savefig.dpi": 300})
@@ -31,7 +31,7 @@ ax.text(5, 0.12, "Dashed = added in the improved model.  Training of the improve
 fig.savefig(f"{OUT}/fig1_pipeline.png", bbox_inches="tight", facecolor="white"); plt.close(fig)
 
 # Fig 2: class distribution
-ds = json.load(open("results/dataset_stats.json"))
+ds = json.load(open("results/baseline/dataset_stats.json"))
 lc = ds["label_counts"]; b = ds["binary_counts"]
 fig, ax = plt.subplots(1, 2, figsize=(CW, 1.55), gridspec_kw={"width_ratios": [1, 1.7]})
 ax[0].bar(["Non-toxic", "Toxic"], [b["non_toxic"], b["toxic"]], color=["white", G], edgecolor=K, lw=0.6, width=0.6)
@@ -46,7 +46,7 @@ ax[1].xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda x, p: f"{
 fig.tight_layout(pad=0.3); fig.savefig(f"{OUT}/fig2_classes.png", facecolor="white"); plt.close(fig)
 
 # Fig 3: curves baseline vs improved (LSTM, sample and full)
-R = "results_a3"
+R = "results/comparison"
 fig, ax = plt.subplots(2, 2, figsize=(CW, 2.9))
 for r, (exp, lab) in enumerate([("lstm_sampled", "2,000-comment sample"), ("lstm_full", "full data")]):
     hb = pd.read_csv(f"{R}/baseline_{exp}_seed42_history.csv"); hi = pd.read_csv(f"{R}/improved_{exp}_seed42_history.csv")
@@ -81,7 +81,7 @@ ax[0].legend(fontsize=6, loc="upper right")
 fig.tight_layout(pad=0.3); fig.savefig(f"{OUT}/fig4_bars.png", facecolor="white"); plt.close(fig)
 
 # Fig 5: confusion matrices, full LSTM
-ea = json.load(open("results_a4/error_analysis.json"))
+ea = json.load(open("results/error_analysis/error_analysis.json"))
 fig, ax = plt.subplots(1, 2, figsize=(CW, 1.6))
 for a, (v, lab) in zip(ax, [("baseline", "(a) Baseline LSTM"), ("improved", "(b) Improved LSTM")]):
     cm = np.array(ea["lstm_full"][v]["at_0.5"]["cm"])
@@ -97,10 +97,10 @@ fig.tight_layout(pad=0.3); fig.savefig(f"{OUT}/fig5_confusion.png", facecolor="w
 
 # Fig 6: precision / recall vs threshold, improved LSTM full (test set; chosen threshold from validation)
 from sklearn.metrics import precision_score, recall_score, f1_score
-y = np.load("results_a4/y_test_full.npy")
+y = np.load("results/error_analysis/y_test_full.npy")
 fig, ax = plt.subplots(figsize=(CW, 1.7))
 for v, ls_, col in [("improved", "-", K), ("baseline", "--", G)]:
-    p = np.load(f"results_a4/probs_{v}_lstm_full.npy"); th = np.arange(0.05, 0.96, 0.025)
+    p = np.load(f"results/error_analysis/probs_{v}_lstm_full.npy"); th = np.arange(0.05, 0.96, 0.025)
     ax.plot(th, [f1_score(y, p >= t) * 100 for t in th], color=col, ls=ls_, lw=1.1, label=f"{v.capitalize()} F1")
 ax.axvline(0.5, color=G, ls=":", lw=0.7); ax.text(0.51, 66, "default 0.5", fontsize=6)
 t_imp = ea["lstm_full"]["improved"]["at_val_best"]["threshold"]

@@ -1,5 +1,5 @@
-"""Convert the Assignment 02 baseline runs (seed 42) into the Assignment 03 result format.
-The saved A2 models are re-evaluated on train / val / test with the identical data pipeline."""
+"""Convert the original baseline runs (seed 42) into the comparison result format.
+The saved baseline models are re-evaluated on train / val / test with the identical data pipeline."""
 import json, os, sys
 import pandas as pd
 import tensorflow as tf
@@ -24,7 +24,7 @@ for exp in ["lstm_sampled", "bilstm_sampled", "lstm_full", "bilstm_full"]:
          "train_loss_at_used": float(h.loss.iloc[u]), "val_loss_at_used": float(h.val_loss.iloc[u]),
          "min_val_loss": float(h.val_loss.min()),
          "train": tb.evaluate(m, Xtr, ytr), "val": tb.evaluate(m, Xva, yva), "test": tb.evaluate(m, Xte, yte),
-         "config": r2["config"], "improvement": None, "source": "Assignment 02 run"}
-    assert abs(r["test"]["accuracy"] - r2["test"]["accuracy"]) < 1e-9, "A2 test result not reproduced"
+         "config": r2["config"], "improvement": None, "source": "baseline run"}
+    assert abs(r["test"]["accuracy"] - r2["test"]["accuracy"]) < 1e-9, "baseline test result not reproduced"
     json.dump(r, open(os.path.join(out, f"{r['tag']}_results.json"), "w"), indent=2)
     print(exp, "ok", round(r["test"]["accuracy"], 4))

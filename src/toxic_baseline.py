@@ -50,7 +50,7 @@ CONFIG = {
     "epochs": 200,             # paper: 200 epochs for LSTM / BiLSTM
     "sample_size": 2000,       # paper: downsampling to 2,000 samples
     "trainable_embedding": False,  # GloVe used as frozen pretrained weights
-    "dropout": 0.0,            # baseline: no regularisation (added in A3)
+    "dropout": 0.0,            # baseline: no regularisation (added in the improved model)
 }
 
 EXPERIMENTS = {
@@ -268,7 +268,7 @@ if __name__ == "__main__":
     ap.add_argument("--exp", required=True, choices=list(EXPERIMENTS))
     ap.add_argument("--data", default="data/train.csv")
     ap.add_argument("--glove", default="data/glove.6B.300d.txt")
-    ap.add_argument("--out", default="results")
+    ap.add_argument("--out", default="results/baseline")
     ap.add_argument("--epochs", type=int, default=None)
     a = ap.parse_args()
     r = run(a.exp, a.data, a.glove, a.out, a.epochs)

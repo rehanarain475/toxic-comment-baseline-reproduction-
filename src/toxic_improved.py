@@ -1,10 +1,10 @@
 """
-Assignment 03: proposed improvement for the reproduced LSTM / BiLSTM baseline.
+Proposed improvement for the reproduced LSTM / BiLSTM baseline.
 
-Improvement (from Assignment 01): Dropout + L2 regularisation + Early stopping.
+Improvement: Dropout + L2 regularisation + Early stopping.
 Everything else (data, cleaning, tokenizer, GloVe, 80-token sequences, 70/30
 split with seed 42, LSTM size, optimizer, batch size, max epochs) is the same as
-the Assignment 02 baseline in toxic_baseline.py and is imported from it.
+the baseline in toxic_baseline.py and is imported from it.
 
 Usage:
     python src/toxic_improved.py --exp lstm_sampled --variant improved --seed 42
@@ -54,7 +54,7 @@ def build_improved(kind, embedding_matrix, cfg, imp=IMPROVED):
 
 
 def prepare(exp, data_path, glove_path, cfg):
-    """Identical data pipeline to Assignment 02 (data seed is always 42)."""
+    """Identical data pipeline to the baseline (data seed is always 42)."""
     spec = tb.EXPERIMENTS[exp]
     df = tb.load_jigsaw(data_path)
     if spec["sampled"]:
@@ -129,7 +129,7 @@ if __name__ == "__main__":
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--data", default="data/train.csv")
     ap.add_argument("--glove", default="data/glove.6B.300d.txt")
-    ap.add_argument("--out", default="results_a3")
+    ap.add_argument("--out", default="results/comparison")
     ap.add_argument("--epochs", type=int, default=None)
     a = ap.parse_args()
     r = run(a.exp, a.variant, a.seed, a.data, a.glove, a.out, a.epochs)
